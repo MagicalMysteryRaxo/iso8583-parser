@@ -1,0 +1,23 @@
+Start testing: Dec 02 14:13 CST
+----------------------------------------------------------
+1/1 Testing: parser_tests
+1/1 Test: parser_tests
+Command: "/home/celsioradm/iso8583_wk10/build/parser_tests"
+Directory: /home/celsioradm/iso8583_wk10/build
+"parser_tests" start time: Dec 02 14:13 CST
+Output:
+----------------------------------------------------------
+PASS fixed
+PASS llvar
+PASS lllvar
+PASS bitmap
+PASS message
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"parser_tests" end time: Dec 02 14:13 CST
+"parser_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 02 14:13 CST

@@ -1,0 +1,5 @@
+/home/celsioradm/iso8583_wk10/build/CMakeFiles/gateway.dir
+/home/celsioradm/iso8583_wk10/build/CMakeFiles/parser_tests.dir
+/home/celsioradm/iso8583_wk10/build/CMakeFiles/test.dir
+/home/celsioradm/iso8583_wk10/build/CMakeFiles/edit_cache.dir
+/home/celsioradm/iso8583_wk10/build/CMakeFiles/rebuild_cache.dir
