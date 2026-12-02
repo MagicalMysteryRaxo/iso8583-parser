@@ -1,46 +1,50 @@
-# Week 10, Day 3 — ISO 8583 Parser (C++17)
+# ISO 8583 Parser
 
-This repository begins with the **completed Day 2 TCP gateway**. Its networking
-code is provided so that you can concentrate on the ISO 8583 message parser.
+## Overview
 
-## What you receive
+ISO 8583 parser implemented in C++17 using the NIBSS POS Interface Specification v1.16.
 
-- `include/iso8583_parser.hpp`: the complete public class interface and its contracts.
-- `src/iso8583_parser.cpp`: function bodies with numbered `TODO` markers.
-- `include/{session,gateway,logger}.hpp` and corresponding `.cpp` files:
-  the working Day 2 reference gateway.
-- `CMakeLists.txt`: builds the gateway and the standalone parser library.
-- `tests/parser_tests.cpp`: public tests for the parser.
-- `Day_03_Student_Worksheet.md`: assignment and five secure-coding questions.
+The implementation supports FIXED, LLVAR and LLLVAR fields, primary and secondary bitmaps, and the 20 data elements required by the assignment. Malformed messages are rejected with `ParseError`.
+
+## Dependencies
+
+- C++17 compatible compiler
+- CMake 3.16 or later
+- Boost headers
+- POSIX threads
+- Linux or WSL environment
 
 ## Build
 
-```sh
+From the repository root:
+
+```bash
 cmake -S . -B build
 cmake --build build
+```
+
+## Run tests
+
+```bash
 ctest --test-dir build --output-on-failure
 ```
 
-The starter **compiles**, but the parser tests intentionally fail until the
-`TODO` implementations are complete.
+Individual test groups can also be executed:
 
-## Important boundaries
+```bash
+./build/parser_tests fixed
+./build/parser_tests llvar
+./build/parser_tests lllvar
+./build/parser_tests bitmap
+./build/parser_tests message
+```
 
-1. The parser receives an entire ISO **payload**. Do not include the two-byte
-   TCP length header in `Iso8583Parser::parse()`.
-2. Use the NIBSS POS Interface v1.16 specification supplied in the lab.
-   Never assume that another ISO 8583 profile has identical field formats.
-   The [official NIBSS specification](https://nibss-plc.com.ng/wp-content/uploads/2023/03/pos-interface-specification-ver-1-161.pdf)
-   is also available online.
-3. The bitmap in this exercise uses 16 ASCII hexadecimal characters per
-   64-bit bitmap. Support primary and secondary bitmaps.
-4. Only decode fields. No Luhn checks, authorization logic, SQL, or response
-   generation is required today.
-5. Do not silently accept truncated data, unknown fields or leftover bytes.
-   Throw `ParseError` and do not return partial results.
-6. The Day 2 gateway continues forwarding bytes unchanged. The parser is a
-   separate component; do not modify transaction contents while parsing.
+All five public test groups passed in the local development environment.
 
-Keep the given class and function signatures. Automated grading calls them
-directly, so replacing the interface will make otherwise working code harder
-to grade.
+## Configuration note
+
+The CMake configuration was updated for compatibility with Boost 1.90, which does not require a separately linked Boost.System library. A separate target was also configured for the parser tests.
+
+## Secure coding questions
+
+The written answers are available in [secure_coding_answers.md](secure_coding_answers.md).
